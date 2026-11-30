@@ -1,5 +1,5 @@
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:3002"
+  import.meta.env.API_BASE_URL || "http://localhost:3002"
 ).replace(/\/$/, "");
 
 export class ApiError extends Error {
