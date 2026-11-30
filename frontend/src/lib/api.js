@@ -1,14 +1,13 @@
-const API_BASE_URL = (
-  import.meta.env.API_BASE_URL || "https://daymark-todo-app-two.vercel.app/"
-).replace(/\/$/, "");
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV
+    ? "http://localhost:3002"
+    : "");
 
-export class ApiError extends Error {
-  constructor(message, status, details = null) {
-    super(message);
-    this.name = "ApiError";
-    this.status = status;
-    this.details = details;
-  }
+if (!API_BASE_URL) {
+  throw new Error(
+    "VITE_API_BASE_URL is not configured."
+  );
 }
 
 export async function apiRequest(path, { method = "GET", token, body } = {}) {
